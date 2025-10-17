@@ -34,19 +34,17 @@ class AutoRun:
 
     def enter(self, e):
         self.boy.dir = 1
-        if right_down(e) or left_up(e):
-            self.boy.dir = self.boy.face_dir = 1
-        elif left_down(e) or right_up(e):
-            self.boy.dir = self.boy.face_dir =-1
 
     def exit(self, e):
         pass
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
-        self.boy.x += self.boy.dir *5
-        # if self.boy.x < 25:
-
+        self.boy.x += self.boy.dir * 10
+        if self.boy.x < 25:
+            self.boy.dir = self.boy.face_dir = 1
+        elif self.boy.x > 775:
+            self.boy.dir = self.boy.face_dir = -1
 
     def draw(self):
         if self.boy.face_dir == 1: # right
