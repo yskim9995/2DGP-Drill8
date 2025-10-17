@@ -6,7 +6,6 @@ from state_machine import StateMachine
 # 이벤트 체크 함수
 
 def keyDown_a(e):
-    print('키 눌림')
     return e[0] == 'INPUT'and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_a
 
 
@@ -140,7 +139,7 @@ class Boy:
             self.SLEEP: {keyDown_a: self.AutoRun,  right_down: self.RUN, left_down: self.RUN, space_down:self.IDLE},
             self.IDLE: {keyDown_a: self.AutoRun, right_up: self.RUN, left_up: self.RUN, right_down: self.RUN, left_down: self.RUN, time_out:self.SLEEP},
             self.RUN: {keyDown_a: self.AutoRun, right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
-
+            self.AutoRun: {right_down: self.RUN , left_down:self.RUN}
             }
         )
 
