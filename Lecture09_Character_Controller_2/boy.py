@@ -50,9 +50,11 @@ class AutoRun:
 
     def draw(self):
         if self.boy.face_dir == 1: # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 200, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y)
         else: # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 200, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y)
+
+
 
 class Run:
 
@@ -135,12 +137,14 @@ class Boy:
         self.SLEEP = Sleep(self)
         self.IDLE = Idle(self)
         self.RUN = Run(self)
+        self.AutoRun = AutoRun(self)
         self.state_machine = StateMachine(
             self.IDLE,
         {
             self.SLEEP: {right_down: self.RUN, left_down: self.RUN, space_down:self.IDLE},
-            self.IDLE: {right_up: self.RUN, left_up: self.RUN, right_down: self.RUN, left_down: self.RUN, time_out:self.SLEEP},
+            self.IDLE: {keyDown_a: self.AutoRun, right_up: self.RUN, left_up: self.RUN, right_down: self.RUN, left_down: self.RUN, time_out:self.SLEEP},
             self.RUN: {right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
+            self.AutoRun: {keyUp_a: self.IDLE}
             }
         )
 
