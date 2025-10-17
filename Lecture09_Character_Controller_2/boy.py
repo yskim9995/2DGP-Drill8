@@ -1,15 +1,13 @@
 from pico2d import load_image, get_time
-from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT
+from sdl2 import SDL_KEYDOWN, SDLK_SPACE, SDLK_RIGHT, SDL_KEYUP, SDLK_LEFT, SDLK_a
 
 from state_machine import StateMachine
 
 # 이벤트 체크 함수
 
-def keyUp_a(e):
-    return e[0] == 'INPUT'and e[1].type == SDL_KEYUP and e[1].key == 'a'
-
 def keyDown_a(e):
-    return e[0] == 'INPUT'and e[1].type == SDL_KEYDOWN and e[1].key == 'a'
+    print('키 눌림')
+    return e[0] == 'INPUT'and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_a
 
 
 def space_down(e):
@@ -33,7 +31,7 @@ class AutoRun:
         self.boy = boy
 
     def enter(self, e):
-        self.boy.dir = 1
+        self.boy.dir = self.boy.face_dir
 
     def exit(self, e):
         pass
@@ -139,10 +137,10 @@ class Boy:
         self.state_machine = StateMachine(
             self.IDLE,
         {
-            self.SLEEP: {right_down: self.RUN, left_down: self.RUN, space_down:self.IDLE},
+            self.SLEEP: {keyDown_a: self.AutoRun,  right_down: self.RUN, left_down: self.RUN, space_down:self.IDLE},
             self.IDLE: {keyDown_a: self.AutoRun, right_up: self.RUN, left_up: self.RUN, right_down: self.RUN, left_down: self.RUN, time_out:self.SLEEP},
-            self.RUN: {right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
-            self.AutoRun: {keyUp_a: self.IDLE}
+            self.RUN: {keyDown_a: self.AutoRun, right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
+
             }
         )
 
