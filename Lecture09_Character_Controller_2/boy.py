@@ -30,6 +30,7 @@ class AutoRun:
         self.boy = boy
 
     def enter(self, e):
+        self.boy.wait_start_time = get_time()
         self.boy.dir = self.boy.face_dir
 
     def exit(self, e):
@@ -42,6 +43,9 @@ class AutoRun:
             self.boy.dir = self.boy.face_dir = 1
         elif self.boy.x > 775:
             self.boy.dir = self.boy.face_dir = -1
+        if get_time() - self.boy.wait_start_time > 5.0:
+            self.boy.state_machine.handle_state_event(('TIME_OUT', None))
+
 
     def draw(self):
         if self.boy.face_dir == 1: # right
@@ -139,7 +143,7 @@ class Boy:
             self.SLEEP: {keyDown_a: self.AutoRun,  right_down: self.RUN, left_down: self.RUN, space_down:self.IDLE},
             self.IDLE: {keyDown_a: self.AutoRun, right_up: self.RUN, left_up: self.RUN, right_down: self.RUN, left_down: self.RUN, time_out:self.SLEEP},
             self.RUN: {keyDown_a: self.AutoRun, right_down: self.IDLE, left_down: self.IDLE, right_up: self.IDLE, left_up: self.IDLE},
-            self.AutoRun: {right_down: self.RUN , left_down:self.RUN}
+            self.AutoRun: {right_down: self.RUN , left_down:self.RUN , time_out:self.IDLE}
             }
         )
 
