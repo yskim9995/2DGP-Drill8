@@ -5,6 +5,13 @@ from state_machine import StateMachine
 
 # 이벤트 체크 함수
 
+def keyUp_a(e):
+    return e[0] == 'INPUT'and e[1].type == SDL_KEYUP and e[1].key == 'a'
+
+def keyDown_a(e):
+    return e[0] == 'INPUT'and e[1].type == SDL_KEYDOWN and e[1].key == 'a'
+
+
 def space_down(e):
     return e[0] == 'INPUT'and e[1].type == SDL_KEYDOWN and e[1].key == SDLK_SPACE
 
@@ -38,12 +45,14 @@ class AutoRun:
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
         self.boy.x += self.boy.dir *5
+        # if self.boy.x < 25:
+
 
     def draw(self):
         if self.boy.face_dir == 1: # right
-            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(self.boy.frame * 100, 100, 100, 200, self.boy.x, self.boy.y)
         else: # face_dir == -1: # left
-            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 100, self.boy.x, self.boy.y)
+            self.boy.image.clip_draw(self.boy.frame * 100, 0, 100, 200, self.boy.x, self.boy.y)
 
 class Run:
 
