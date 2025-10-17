@@ -72,6 +72,10 @@ class Run:
 
     def do(self):
         self.boy.frame = (self.boy.frame + 1) % 8
+        if(self.boy.x < 25):
+            self.boy.x += 5
+        elif(self.boy.x > 775):
+            self.boy.x -= 5
         self.boy.x += self.boy.dir *5
 
     def draw(self):
